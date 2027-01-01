@@ -1,0 +1,2 @@
+30 2 * * * /home/abdulwasaytabba/csc4726-final-2312144/backup.sh sales144
+30 2 * * * /home/abdulwasaytabba/csc4726-final-2312144/backup.sh hr144

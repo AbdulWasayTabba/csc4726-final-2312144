@@ -1,0 +1,13 @@
+● cron.service - Regular background program processing daemon
+     Loaded: loaded (/lib/systemd/system/cron.service; enabled; vendor preset: enabled)
+     Active: active (running) since Fri 2027-01-01 22:51:38 PKT; 4min 22s ago
+       Docs: man:cron(8)
+   Main PID: 616 (cron)
+      Tasks: 1 (limit: 4549)
+     Memory: 448.0K
+        CPU: 19ms
+     CGroup: /system.slice/cron.service
+             └─616 /usr/sbin/cron -f -P
+
+30 2 * * * /home/abdulwasaytabba/csc4726-final-2312144/backup.sh sales144
+30 2 * * * /home/abdulwasaytabba/csc4726-final-2312144/backup.sh hr144
