@@ -1,0 +1,7 @@
+ali144 : ali144 sales144
+sara144 : sara144 sales144
+omar144 : omar144 hr144
+zara144 : zara144 hr144
+drwx------ 2 root root     4096 جنوری   1 16:53 /srv/backups
+drwxrws--- 2 root hr144    4096 جنوری   1 16:53 /srv/hr144
+drwxrws--- 2 root sales144 4096 جنوری   1 16:53 /srv/sales144
