@@ -1,6 +1,4 @@
 #!/bin/bash
-# backup.sh - makes a dated compressed backup of one team folder
-# Run as: sudo ./backup.sh <team>
 
 if [ -z "$1" ]; then
     echo "Usage: sudo ./backup.sh team"
