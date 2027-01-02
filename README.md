@@ -1,41 +1,44 @@
 # CSC 4726 Final Project: Mini Office Server
 
-- Name: Abdul Wasay Tabba
-- Registration number: 2312144
-- Section: BSCS, Section C
-- My N: 144
+Name: Abdul Wasay Tabba  
+Reg no: 2312144  
+Section: BSCS, Section C  
+My N: 144
 
 ## setup.sh
 
-This script builds the office. It makes the groups `sales144` and `hr144`, the users
-`ali144`, `sara144`, `omar144` and `zara144`, and the folders `/srv/sales144`,
-`/srv/hr144` and `/srv/backups`. Each team folder is `2770`, so only root and the team
-can get in, and new files take the team's group. It is safe to run twice.
+I run it like this:
 
     sudo ./setup.sh 144
 
-## backup.sh
+It sets up the whole office in one go. First it makes two groups, sales144 and hr144.
+Then it adds ali144 and sara144 to sales, and omar144 and zara144 to HR. Each team gets
+its own folder in /srv, and only that team (and root) can open it, so omar cannot look
+inside the sales folder. It also makes /srv/backups, which only root can open. If I run
+it again nothing breaks, because it checks whether a group or user is already there.
 
-This script makes a compressed backup of one team folder and saves it in
-`/srv/backups` with today's date in the name. It stops with a message if no team is
-given or the folder does not exist.
+## backup.sh
 
     sudo ./backup.sh sales144
 
-## Cron lines
+This one takes a team name and packs that team's folder into a .tar.gz file in
+/srv/backups. The date is in the file name, so I can tell which day each backup is from.
+If I forget the team name, or type a folder that is not there, it tells me and stops.
 
-These are in root's crontab, and a copy is in `crontab.txt`:
+## Cron
+
+These two lines are in root's crontab (I also saved them in crontab.txt):
 
     30 2 * * * /home/abdulwasaytabba/csc4726-final-2312144/backup.sh sales144
     30 2 * * * /home/abdulwasaytabba/csc4726-final-2312144/backup.sh hr144
 
-`30 2 * * *` means minute 30 of hour 2, on every day of every month. So both teams are
-backed up every night at 2:30 am.
+30 is the minute and 2 is the hour. The three stars mean every day, every month and any
+day of the week. So both folders get backed up every night at 2:30 am.
 
-## What I would do differently on a real office server
+## On a real office server
 
-- Follow the 3-2-1 rule: 3 copies of the data, on 2 different kinds of storage, with
-  1 copy off-site, such as cloud storage or a server in another building.
-- Keep the backups on a separate disk, because `/srv/backups` is lost if this disk fails.
-- Delete backups older than a set number of days so the disk does not fill up.
-- Test a restore regularly and send an alert if a nightly backup fails.
+Right now the backups sit on the same machine as the files, so if the disk dies I lose
+both. In a real office I would follow the 3-2-1 rule: keep 3 copies, on 2 different
+kinds of storage, with 1 of them somewhere outside the office. I would also delete very
+old backups so the disk does not fill up, and try a restore now and then to make sure
+the backups actually work.
